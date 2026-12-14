@@ -1,0 +1,7 @@
+.buttonsColllection {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  gap: var(--gap-sm);
+  min-width: 250px;
+}
