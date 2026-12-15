@@ -1,0 +1,7 @@
+{
+  "openapi": "3.2.0",
+  "info": {
+    "version": "0.0.0",
+    "title": "Example API 2"
+  }
+}
