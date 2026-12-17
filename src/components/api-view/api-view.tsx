@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react';
 import { useParams } from 'react-router';
-
+import type { ReactElement } from 'react';
+import { ApiDescription } from './components';
 import { APIS_MAP } from '../../utils';
 
 export function APIView(): ReactElement {
@@ -10,7 +10,7 @@ export function APIView(): ReactElement {
 
   return (
     <div className="section">
-      {!apiData ? <h1>API not found</h1> : <h1>{apiId}</h1>}
+      {apiData && <ApiDescription description={apiData} />}
     </div>
   );
 }

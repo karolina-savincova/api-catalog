@@ -1,5 +1,6 @@
 import exampleOneApiContent from '../apis/example-api-1.json' with { type: 'json' };
 import exampleTwoApiContent from '../apis/example-api-2.json' with { type: 'json' };
+import hangmanApiContent from '../apis/hangman.json' with { type: 'json' };
 
 import type { OpenAPISchema } from '../models';
 
@@ -9,4 +10,5 @@ import type { OpenAPISchema } from '../models';
 export const APIS_MAP: Record<string, OpenAPISchema> = {
   'example-api-1': exampleOneApiContent,
   'example-api-2': exampleTwoApiContent,
+  hangman: hangmanApiContent,
 };
