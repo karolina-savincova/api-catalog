@@ -17,11 +17,4 @@
     text-decoration: none;
     color: var(--text-color);
   }
-
-  .buttonsRow {
-    display: flex;
-    flex-direction: row;
-    max-width: 100%;
-    gap: 10px;
-  }
 }
