@@ -1,12 +1,11 @@
 :root {
-  --text-color: #112d4e;
-  --bg-color: #f9f7f7;
-  --accent-light-color: #dbe2ef;
-  --accent-dark-color: #3f72af;
+  color-scheme: light dark;
+  --text-color: light-dark(#112d4e, #f9f7f7);
+  --bg-color: light-dark(#f9f7f7, #112d4e);
+  --accent-light-color: light-dark(#dbe2ef, #3f72af);
+  --accent-dark-color: light-dark(#3f72af, #dbe2ef);
   --border-radius: 15px;
   --border: 1px solid var(--accent-light-color);
-  --code-bg-color: #131b2b;
-  --code-text-color: #f9f7f7;
   --gap-sm: 10px;
   --gap-md: 20px;
 }
