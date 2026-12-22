@@ -80,6 +80,29 @@ body {
   }
 }
 
+.codeSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-items: stretch;
+  gap: 5px;
+
+  pre {
+    display: block;
+    width: 100%;
+    white-space: pre;
+    overflow-x: auto;
+    text-align: left;
+    padding: 10px;
+    border-radius: 15px;
+    background: var(--code-bg-color);
+
+    code {
+      color: var(--code-text-color);
+    }
+  }
+}
+
 @media (max-width: 500px) {
   body {
     font-size: 0.7rem;
