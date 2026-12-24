@@ -1,4 +1,5 @@
 import type { InfoSchema } from './info';
+import type { PathSchema } from './path';
 import type { ServersSchema } from './servers';
 
 export type OpenAPISchema = {
@@ -7,7 +8,7 @@ export type OpenAPISchema = {
   info: InfoSchema;
   jsonSchemaDialect?: string;
   servers?: ServersSchema[];
-  paths?: object;
+  paths?: PathSchema;
   webhooks?: Record<string, object>;
   components?: object;
   security?: [object];
