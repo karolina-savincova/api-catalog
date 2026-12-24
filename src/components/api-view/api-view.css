@@ -1,0 +1,8 @@
+.endpointsSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-items: stretch;
+  width: 100%;
+  gap: 10px;
+}

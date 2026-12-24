@@ -1,7 +1,9 @@
 import { useParams } from 'react-router';
 import type { ReactElement } from 'react';
-import { ApiDescription, ApiServers } from './components';
+import { ApiDescription, ApiServers, ApiEndpoint } from './components';
 import { APIS_MAP } from '../../utils';
+
+import './api-view.css';
 
 export function APIView(): ReactElement {
   const { apiId } = useParams();
@@ -12,6 +14,20 @@ export function APIView(): ReactElement {
     <div className="section">
       {apiData && <ApiDescription description={apiData} />}
       {apiData?.servers && <ApiServers servers={apiData?.servers} />}
+      {apiData?.paths && (
+        <div className="endpointsSection">
+          {Object.entries(apiData.paths).map(
+            ([endpoint, pathDetail], index) =>
+              pathDetail && (
+                <ApiEndpoint
+                  key={index}
+                  endpoint={endpoint}
+                  pathDetail={pathDetail}
+                />
+              )
+          )}
+        </div>
+      )}
     </div>
   );
 }
