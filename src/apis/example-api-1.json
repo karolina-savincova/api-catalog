@@ -1,7 +1,487 @@
 {
   "openapi": "3.2.0",
+  "$self": "https://example.com/specs/example-api-1.json",
+  "jsonSchemaDialect": "https://spec.openapis.org/oas/3.1/dialect/base",
   "info": {
-    "version": "0.0.0",
-    "title": "Example API 1"
+    "title": "Example API 1",
+    "summary": "Example API to display API catalog implementation",
+    "description": "API description",
+    "termsOfService": "https://example.com/terms",
+    "contact": {
+      "name": "Example API Support Team",
+      "url": "https://example.com/support",
+      "email": "api-support@example.com"
+    },
+    "license": {
+      "name": "Apache 2.0",
+      "identifier": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "version": "1.2.0"
+  },
+  "servers": [
+    {
+      "name": "production",
+      "url": "https://{environment}.example.com/{basePath}",
+      "description": "Primary API server with templated environment and version path",
+      "variables": {
+        "environment": {
+          "enum": ["api", "api-eu", "sandbox"],
+          "default": "api",
+          "description": "Deployment region or environment"
+        },
+        "basePath": {
+          "default": "v1",
+          "description": "API version prefix"
+        }
+      }
+    },
+    {
+      "name": "local-mock",
+      "url": "http://localhost:4010/v1",
+      "description": "Local mock server for development"
+    }
+  ],
+  "paths": {
+    "/books": {
+      "summary": "Book collection operations",
+      "description": "Endpoints for listing, searching, and creating books.",
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/CorrelationIdHeader"
+        }
+      ],
+      "get": {
+        "tags": ["books"],
+        "summary": "List books",
+        "description": "Returns a paginated list of books matching query filters.",
+        "operationId": "listBooks",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of items to return",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "examples": {
+              "defaultLimit": {
+                "summary": "Default page size",
+                "dataValue": 20,
+                "serializedValue": "20"
+              }
+            }
+          },
+          {
+            "name": "session_pref",
+            "in": "cookie",
+            "description": "Cookie preference value",
+            "required": false,
+            "style": "cookie",
+            "explode": false,
+            "schema": {
+              "type": "string",
+              "default": "compact"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "summary": "Paginated list of books",
+            "description": "Successful response containing books and pagination metadata.",
+            "headers": {
+              "X-RateLimit-Remaining": {
+                "description": "Remaining requests in the current window",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "example": 99
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookListResponse"
+                },
+                "examples": {
+                  "samplePage": {
+                    "summary": "Example book list response",
+                    "dataValue": {
+                      "items": [
+                        {
+                          "id": "bk_1001",
+                          "title": "Distributed Systems Notes",
+                          "author": "A. Writer",
+                          "price": 29.99,
+                          "inStock": true
+                        }
+                      ],
+                      "total": 1
+                    },
+                    "serializedValue": "{\"items\":[{\"id\":\"bk_1001\",\"title\":\"Distributed Systems Notes\",\"author\":\"A. Writer\",\"price\":29.99,\"inStock\":true}],\"total\":1}"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": ["books"],
+        "summary": "Create a book",
+        "description": "Adds a new book record to the catalog.",
+        "operationId": "createBook",
+        "deprecated": false,
+        "requestBody": {
+          "description": "Book payload to create",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBook"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "summary": "Book created",
+            "description": "The newly created book resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Book"
+                }
+              }
+            }
+          },
+          "400": {
+            "summary": "Invalid input",
+            "description": "Request body failed validation."
+          }
+        }
+      },
+      "query": {
+        "tags": ["books"],
+        "summary": "Query books with structured criteria",
+        "description": "Idempotent read query accepting complex filter criteria in the request body.",
+        "operationId": "queryBooks",
+        "requestBody": {
+          "description": "Structured query filter payload",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "author": {
+                    "type": "string",
+                    "example": "A. Writer"
+                  },
+                  "minPrice": {
+                    "type": "number",
+                    "format": "float",
+                    "example": 10.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "summary": "Matching books",
+            "description": "Books matching the supplied query criteria.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalOperations": {
+        "PURGE": {
+          "tags": ["books"],
+          "summary": "Purge cached book entries",
+          "description": "Custom HTTP method operation example using additionalOperations.",
+          "operationId": "purgeBooksCache",
+          "responses": {
+            "204": {
+              "summary": "Cache purged",
+              "description": "Purge completed with no response body."
+            }
+          }
+        }
+      }
+    },
+    "/books/{bookId}": {
+      "summary": "Single book operations",
+      "parameters": [
+        {
+          "name": "bookId",
+          "in": "path",
+          "description": "Unique book identifier",
+          "required": true,
+          "style": "simple",
+          "explode": false,
+          "schema": {
+            "type": "string",
+            "example": "bk_1001"
+          }
+        }
+      ],
+      "get": {
+        "tags": ["books"],
+        "summary": "Get book by ID",
+        "description": "Retrieves details for a single book.",
+        "operationId": "getBookById",
+        "responses": {
+          "200": {
+            "summary": "Book details",
+            "description": "Requested book record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Book"
+                }
+              }
+            }
+          },
+          "404": {
+            "summary": "Book not found",
+            "description": "No book exists with the specified ID."
+          }
+        }
+      },
+      "put": {
+        "tags": ["books"],
+        "summary": "Replace a book",
+        "description": "Replaces an existing book record.",
+        "operationId": "replaceBook",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBook"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "summary": "Book replaced",
+            "description": "Updated book record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Book"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["books"],
+        "summary": "Partially update a book",
+        "description": "Updates selected fields of a book.",
+        "operationId": "patchBook",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBook"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "summary": "Book patched",
+            "description": "Patched book record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Book"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["books"],
+        "summary": "Delete a book",
+        "description": "Deletes a book by ID.",
+        "operationId": "deleteBook",
+        "responses": {
+          "204": {
+            "summary": "Book deleted",
+            "description": "Book removed successfully."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Book": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/NewBook"
+          },
+          {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "bk_1001"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-01T10:00:00Z"
+              }
+            }
+          }
+        ]
+      },
+      "NewBook": {
+        "type": "object",
+        "required": ["title", "author", "price"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "example": "Distributed Systems Notes",
+            "xml": {
+              "name": "BookTitle",
+              "nodeType": "element"
+            }
+          },
+          "author": {
+            "type": "string",
+            "example": "A. Writer"
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "example": 29.99
+          },
+          "inStock": {
+            "type": "boolean",
+            "default": true,
+            "example": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "architecture"
+            }
+          }
+        },
+        "xml": {
+          "name": "Book",
+          "nodeType": "element"
+        }
+      },
+      "BookListResponse": {
+        "type": "object",
+        "required": ["items", "total"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Book"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32",
+            "example": 1
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "UNAUTHORIZED"
+          },
+          "message": {
+            "type": "string",
+            "example": "Authentication credentials were missing or invalid."
+          }
+        }
+      }
+    },
+    "responses": {
+      "UnauthorizedError": {
+        "summary": "Unauthorized",
+        "description": "Access token is missing or invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "CorrelationIdHeader": {
+        "name": "X-Correlation-ID",
+        "in": "header",
+        "description": "Optional trace identifier for correlating requests",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "uuid",
+          "example": "550e8400-e29b-41d4-a716-446655440000"
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT Bearer token authentication"
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "Full Example API Documentation",
+    "url": "https://example.com/docs"
   }
 }

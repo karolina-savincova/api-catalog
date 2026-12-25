@@ -1,0 +1,55 @@
+import type { MethodDetailSchema } from '../../../../../../models';
+
+import './api-method.css';
+
+export function ApiMethod({
+  methodType,
+  methodDetails,
+  endpoint,
+}: {
+  methodType:
+    | 'get'
+    | 'put'
+    | 'post'
+    | 'delete'
+    | 'options'
+    | 'head'
+    | 'patch'
+    | 'trace'
+    | 'query';
+  methodDetails: MethodDetailSchema;
+  endpoint: string;
+}) {
+  return (
+    <>
+      {methodDetails && (
+        <div className="methodSection">
+          <details>
+            {methodDetails.summary && (
+              <summary>{methodDetails.summary}</summary>
+            )}
+            <div className="methodDescription">
+              <div className="methodHeader">
+                <p className="endpoint">
+                  <b
+                    className={methodType}
+                  >{`${methodType.toLocaleUpperCase()}  `}</b>
+                  {endpoint}
+                </p>
+                {methodDetails.operationId && (
+                  <p>
+                    <b>operationId:</b> {methodDetails.operationId}
+                  </p>
+                )}
+                {methodDetails.deprecated && <b>deprecated</b>}
+                {methodDetails.description && (
+                  <p>{methodDetails.description}</p>
+                )}
+              </div>
+            </div>
+          </details>
+        </div>
+      )}
+    </>
+  );
+}

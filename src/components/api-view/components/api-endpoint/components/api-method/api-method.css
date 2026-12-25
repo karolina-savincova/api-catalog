@@ -1,0 +1,69 @@
+.methodSection {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-items: stretch;
+  width: 100%;
+
+  summary {
+    padding: 20px;
+    width: 100%;
+    color: var(--accent-dark-color);
+    border-radius: var(--border-radius);
+  }
+
+  details {
+    border-radius: var(--border-radius);
+    border: var(--border);
+  }
+
+  .methodDescription {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-items: stretch;
+    padding: 10px 25px 30px 25px;
+    gap: 25px;
+    border-radius: var(--border-radius);
+  }
+
+  .methodHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-items: stretch;
+    gap: 10px;
+  }
+
+  .endpoint {
+    text-align: left;
+    padding: 10px 15px;
+    border-radius: 20px;
+    color: var(--code-text-color);
+    background: var(--code-bg-color);
+  }
+
+  .get {
+    color: blue;
+  }
+
+  .post {
+    color: green;
+  }
+
+  .delete {
+    color: red;
+  }
+
+  .patch {
+    color: yellow;
+  }
+
+  .put {
+    color: orange;
+  }
+
+  .query {
+    color: pink;
+  }
+}
