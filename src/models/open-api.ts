@@ -11,7 +11,7 @@ export type OpenAPISchema = {
   paths?: PathSchema;
   webhooks?: Record<string, object>;
   components?: object;
-  security?: [object];
-  tags?: [object];
+  security?: object[];
+  tags?: object[];
   externalDocs?: object;
 };

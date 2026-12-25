@@ -6,7 +6,7 @@ export type ServersSchema = {
 };
 
 export type VariablesSchema = {
-  enum?: [string];
+  enum?: string[];
   default: string;
   description?: string;
 };
