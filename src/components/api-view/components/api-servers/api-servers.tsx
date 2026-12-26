@@ -28,7 +28,7 @@ export function ApiServers({
   return (
     <>
       {servers && (
-        <div className="servers">
+        <>
           {serversList && (
             <select
               name="servers"
@@ -48,7 +48,7 @@ export function ApiServers({
               )}
               {serversDescription.variables && (
                 <div className="codeSection">
-                  <h3>Variables</h3>
+                  <h3>variables</h3>
                   <pre>
                     <code>
                       {JSON.stringify(serversDescription.variables, null, 2)}
@@ -58,7 +58,7 @@ export function ApiServers({
               )}
             </>
           )}
-        </div>
+        </>
       )}
     </>
   );

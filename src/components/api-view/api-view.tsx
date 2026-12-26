@@ -13,7 +13,11 @@ export function APIView(): ReactElement {
   return (
     <div className="section">
       {apiData && <ApiDescription description={apiData} />}
-      {apiData?.servers && <ApiServers servers={apiData?.servers} />}
+      {apiData?.servers && (
+        <div className="servers">
+          <ApiServers servers={apiData?.servers} />
+        </div>
+      )}
       {apiData?.paths && (
         <div className="endpointsSection">
           {Object.entries(apiData.paths).map(

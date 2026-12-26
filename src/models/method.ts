@@ -1,3 +1,5 @@
+import type { ServersSchema } from './servers';
+
 export type MethodDetailSchema = {
   tags?: string[];
   summary?: string;
@@ -10,7 +12,7 @@ export type MethodDetailSchema = {
   callbacks?: Record<string, object>;
   deprecated?: boolean;
   security?: object[];
-  servers?: object[];
+  servers?: ServersSchema[];
 };
 
 export type ExternalDocsShema = {

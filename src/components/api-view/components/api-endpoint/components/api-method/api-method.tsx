@@ -1,4 +1,5 @@
 import type { MethodDetailSchema } from '../../../../../../models';
+import { ApiServers } from '../../../api-servers';
 
 import './api-method.css';
 
@@ -23,32 +24,42 @@ export function ApiMethod({
   return (
     <>
       {methodDetails && (
-        <div className="methodSection">
+        <>
           <details>
             {methodDetails.summary && (
               <summary>{methodDetails.summary}</summary>
             )}
-            <div className="methodDescription">
-              <div className="methodHeader">
-                <p className="endpoint">
-                  <b
-                    className={methodType}
-                  >{`${methodType.toLocaleUpperCase()}  `}</b>
-                  {endpoint}
-                </p>
-                {methodDetails.operationId && (
-                  <p>
-                    <b>operationId:</b> {methodDetails.operationId}
+            <div className="methodSection">
+              <div className="methodDescription">
+                <div className="methodHeader">
+                  <p className="endpoint">
+                    <b
+                      className={methodType}
+                    >{`${methodType.toLocaleUpperCase()}  `}</b>
+                    {endpoint}
                   </p>
-                )}
-                {methodDetails.deprecated && <b>deprecated</b>}
-                {methodDetails.description && (
-                  <p>{methodDetails.description}</p>
-                )}
+                  {methodDetails.operationId && (
+                    <p>
+                      <b>operationId:</b> {methodDetails.operationId}
+                    </p>
+                  )}
+                  {methodDetails.deprecated && <b>deprecated</b>}
+                  {methodDetails.description && (
+                    <p>{methodDetails.description}</p>
+                  )}
+                </div>
               </div>
+              {methodDetails.servers && (
+                <>
+                  <hr className="solid" />
+                  <div className="methodServers">
+                    <ApiServers servers={methodDetails.servers} />
+                  </div>
+                </>
+              )}
             </div>
           </details>
-        </div>
+        </>
       )}
     </>
   );
