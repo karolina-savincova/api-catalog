@@ -1,69 +1,88 @@
+summary {
+  padding: 20px;
+  width: 100%;
+  color: var(--accent-dark-color);
+  border-radius: var(--border-radius);
+}
+
+details {
+  display: flex;
+  flex-direction: column;
+  justify-items: stretch;
+  width: 100%;
+  border-radius: var(--border-radius);
+  border: var(--border);
+}
+
 .methodSection {
   display: flex;
   flex-direction: column;
-  align-items: left;
+  justify-items: stretch;
+  padding: 20px;
+  gap: var(--gap-md);
+  width: 100%;
+}
+
+.methodDescription {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   justify-items: stretch;
   width: 100%;
+  gap: 25px;
+  border-radius: var(--border-radius);
+}
 
-  summary {
-    padding: 20px;
-    width: 100%;
-    color: var(--accent-dark-color);
-    border-radius: var(--border-radius);
-  }
+.methodHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-items: stretch;
+  width: 100%;
+  gap: 10px;
+}
 
-  details {
-    border-radius: var(--border-radius);
-    border: var(--border);
-  }
+.methodServers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-md);
+  width: 100%;
 
-  .methodDescription {
-    display: flex;
-    flex-direction: column;
-    align-items: left;
-    justify-items: stretch;
-    padding: 10px 25px 30px 25px;
-    gap: 25px;
-    border-radius: var(--border-radius);
+  .codeSection {
+    align-items: flex-start;
   }
+}
 
-  .methodHeader {
-    display: flex;
-    flex-direction: column;
-    align-items: left;
-    justify-items: stretch;
-    gap: 10px;
-  }
+.endpoint {
+  text-align: left;
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 20px;
+  color: var(--code-text-color);
+  background: var(--code-bg-color);
+}
 
-  .endpoint {
-    text-align: left;
-    padding: 10px 15px;
-    border-radius: 20px;
-    color: var(--code-text-color);
-    background: var(--code-bg-color);
-  }
+.get {
+  color: blue;
+}
 
-  .get {
-    color: blue;
-  }
+.post {
+  color: green;
+}
 
-  .post {
-    color: green;
-  }
+.delete {
+  color: red;
+}
 
-  .delete {
-    color: red;
-  }
+.patch {
+  color: yellow;
+}
 
-  .patch {
-    color: yellow;
-  }
+.put {
+  color: orange;
+}
 
-  .put {
-    color: orange;
-  }
-
-  .query {
-    color: pink;
-  }
+.query {
+  color: pink;
 }

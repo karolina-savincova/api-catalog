@@ -57,6 +57,29 @@
         "description": "Returns a paginated list of books matching query filters.",
         "operationId": "listBooks",
         "deprecated": true,
+        "servers": [
+          {
+            "name": "production",
+            "url": "https://{environment}.example.com/{basePath}",
+            "description": "Primary API server with templated environment and version path",
+            "variables": {
+              "environment": {
+                "enum": ["api", "api-eu", "sandbox"],
+                "default": "api",
+                "description": "Deployment region or environment"
+              },
+              "basePath": {
+                "default": "v1",
+                "description": "API version prefix"
+              }
+            }
+          },
+          {
+            "name": "local-mock",
+            "url": "http://localhost:4010/v1",
+            "description": "Local mock server for development"
+          }
+        ],
         "parameters": [
           {
             "name": "limit",
