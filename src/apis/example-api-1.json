@@ -55,6 +55,10 @@
         "tags": ["books"],
         "summary": "List books",
         "description": "Returns a paginated list of books matching query filters.",
+        "externalDocs": {
+          "description": "Full Example API Documentation",
+          "url": "https://example.com/docs"
+        },
         "operationId": "listBooks",
         "deprecated": true,
         "servers": [

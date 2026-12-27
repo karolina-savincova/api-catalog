@@ -1,4 +1,5 @@
 import type { ServersSchema } from './servers';
+import type { ExternalDocsShema } from './external-docs';
 
 export type MethodDetailSchema = {
   tags?: string[];
@@ -13,9 +14,4 @@ export type MethodDetailSchema = {
   deprecated?: boolean;
   security?: object[];
   servers?: ServersSchema[];
-};
-
-export type ExternalDocsShema = {
-  description?: string;
-  url: string;
 };

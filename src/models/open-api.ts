@@ -1,6 +1,7 @@
 import type { InfoSchema } from './info';
 import type { PathSchema } from './path';
 import type { ServersSchema } from './servers';
+import type { ExternalDocsShema } from './external-docs';
 
 export type OpenAPISchema = {
   openapi: string;
@@ -13,5 +14,5 @@ export type OpenAPISchema = {
   components?: object;
   security?: object[];
   tags?: object[];
-  externalDocs?: object;
+  externalDocs?: ExternalDocsShema;
 };
