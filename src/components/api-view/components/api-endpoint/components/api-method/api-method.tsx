@@ -38,14 +38,27 @@ export function ApiMethod({
                     >{`${methodType.toLocaleUpperCase()}  `}</b>
                     {endpoint}
                   </p>
+                  {methodDetails.description && (
+                    <p>{methodDetails.description}</p>
+                  )}
                   {methodDetails.operationId && (
                     <p>
                       <b>operationId:</b> {methodDetails.operationId}
                     </p>
                   )}
                   {methodDetails.deprecated && <b>deprecated</b>}
-                  {methodDetails.description && (
-                    <p>{methodDetails.description}</p>
+                  {methodDetails.externalDocs && (
+                    <>
+                      <p>
+                        <b>url: </b>
+                        <a href={methodDetails.externalDocs.url}>
+                          {methodDetails.externalDocs.url}
+                        </a>
+                        {methodDetails.externalDocs.description && (
+                          <> ({methodDetails.externalDocs.description}) </>
+                        )}
+                      </p>
+                    </>
                   )}
                 </div>
               </div>

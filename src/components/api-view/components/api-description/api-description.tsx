@@ -8,7 +8,7 @@ export function ApiDescription({
 }: {
   description: OpenAPISchema;
 }): ReactElement {
-  const { openapi, info, $self, jsonSchemaDialect } = description;
+  const { openapi, info, $self, jsonSchemaDialect, externalDocs } = description;
 
   return (
     <div className="header">
@@ -78,6 +78,17 @@ export function ApiDescription({
             <b>jsonSchemaDialect: </b>
             <a href={jsonSchemaDialect}>{jsonSchemaDialect}</a>
           </p>
+        )}
+
+        {externalDocs && (
+          <div>
+            <h3>External docs</h3>
+            {externalDocs.description && <p>{externalDocs.description}</p>}
+            <p>
+              <b>url: </b>
+              <a href={externalDocs.url}>{externalDocs.url}</a>
+            </p>
+          </div>
         )}
       </div>
     </div>
