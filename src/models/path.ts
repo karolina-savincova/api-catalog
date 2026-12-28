@@ -1,4 +1,5 @@
 import type { MethodDetailSchema } from './method';
+import type { ServersSchema } from './servers';
 
 export type PathSchema = {
   [key: string]: PathDetailSchema | undefined;
@@ -18,6 +19,6 @@ export type PathDetailSchema = {
   trace?: MethodDetailSchema;
   query?: MethodDetailSchema;
   additionalOperations?: Record<string, object>;
-  servers?: object[];
+  servers?: ServersSchema[];
   parameters?: object[];
 };
