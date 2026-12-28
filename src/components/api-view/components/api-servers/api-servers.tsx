@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react';
 import type { ServersSchema } from '../../../../models';
 
-import './api-servers.css';
 import React from 'react';
 
 export function ApiServers({

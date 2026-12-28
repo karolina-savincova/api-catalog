@@ -38,6 +38,13 @@ export function ApiMethod({
                     >{`${methodType.toLocaleUpperCase()}  `}</b>
                     {endpoint}
                   </p>
+                  {methodDetails.tags && (
+                    <div className="tags">
+                      {methodDetails.tags.map((tag) => (
+                        <span className="tag">{tag}</span>
+                      ))}
+                    </div>
+                  )}
                   {methodDetails.description && (
                     <p>{methodDetails.description}</p>
                   )}

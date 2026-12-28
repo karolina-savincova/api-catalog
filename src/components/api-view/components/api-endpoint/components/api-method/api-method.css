@@ -86,3 +86,20 @@ details {
 .query {
   color: pink;
 }
+
+.tags {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.tag {
+  text-align: center;
+  padding: 5px;
+  background: var(--accent-light-color);
+  border: var(--border);
+  color: var(--bg-color);
+  border-radius: 15px;
+  font-size: 12px;
+}
