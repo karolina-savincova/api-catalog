@@ -52,18 +52,20 @@ export function ApiTags({ tags }: { tags: TagSchema[] }): ReactElement {
                   {tagsDescription.kind}
                 </p>
               )}
-              <div>
-                <h3>External docs</h3>
-                {tagsDescription.externalDocs?.description && (
-                  <p>{tagsDescription.externalDocs.description}</p>
-                )}
-                <p>
-                  <b>url: </b>
-                  <a href={tagsDescription.externalDocs?.url}>
-                    {tagsDescription.externalDocs?.url}
-                  </a>
-                </p>
-              </div>
+              {tagsDescription.externalDocs && (
+                <div>
+                  <h3>External docs</h3>
+                  {tagsDescription.externalDocs.description && (
+                    <p>{tagsDescription.externalDocs.description}</p>
+                  )}
+                  <p>
+                    <b>url: </b>
+                    <a href={tagsDescription.externalDocs.url}>
+                      {tagsDescription.externalDocs.url}
+                    </a>
+                  </p>
+                </div>
+              )}
             </>
           )}
         </>
