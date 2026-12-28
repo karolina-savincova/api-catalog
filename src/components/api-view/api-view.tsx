@@ -1,6 +1,6 @@
 import { useParams } from 'react-router';
 import type { ReactElement } from 'react';
-import { ApiDescription, ApiServers, ApiEndpoint } from './components';
+import { ApiDescription, ApiServers, ApiEndpoint, ApiTags } from './components';
 import { APIS_MAP } from '../../utils';
 
 import './api-view.css';
@@ -14,8 +14,13 @@ export function APIView(): ReactElement {
     <div className="section">
       {apiData && <ApiDescription description={apiData} />}
       {apiData?.servers && (
-        <div className="servers">
+        <div className="dropdownSection">
           <ApiServers servers={apiData?.servers} />
+        </div>
+      )}
+      {apiData?.tags && (
+        <div className="dropdownSection">
+          <ApiTags tags={apiData?.tags} />
         </div>
       )}
       {apiData?.paths && (

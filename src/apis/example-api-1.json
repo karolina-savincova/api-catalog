@@ -507,6 +507,31 @@
       }
     }
   },
+  "tags": [
+    {
+      "name": "catalog",
+      "summary": "Catalog navigation",
+      "description": "Top-level catalog grouping",
+      "kind": "nav",
+      "externalDocs": {
+        "description": "Catalog guide",
+        "url": "https://docs.example.com/catalog"
+      }
+    },
+    {
+      "name": "books",
+      "summary": "Books",
+      "description": "Operations on book resources",
+      "parent": "catalog",
+      "kind": "nav"
+    },
+    {
+      "name": "streaming",
+      "summary": "Streaming endpoints",
+      "description": "Real-time event streams",
+      "kind": "nav"
+    }
+  ],
   "externalDocs": {
     "description": "Full Example API Documentation",
     "url": "https://example.com/docs"
