@@ -1,5 +1,6 @@
 import type { PathDetailSchema } from '../../../../models';
 import { ApiMethod } from './components';
+import { ApiServers } from '../api-servers';
 
 import './api-endpoint.css';
 
@@ -16,6 +17,14 @@ export function ApiEndpoint({
         <div className="endpointDescription">
           {pathDetail.summary && <h2>{pathDetail.summary}</h2>}
           {pathDetail.description && <p>{pathDetail.description}</p>}
+          {pathDetail.servers && (
+            <>
+              <hr className="solid" />
+              <div className="methodServers">
+                <ApiServers servers={pathDetail.servers} />
+              </div>
+            </>
+          )}
         </div>
       )}
 
