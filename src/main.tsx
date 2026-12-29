@@ -8,7 +8,7 @@ import './index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter basename="api-catalog/">
+    <BrowserRouter basename="/api-catalog">
       <Navbar />
       <Routes>
         <Route index element={<Catalog />} />
