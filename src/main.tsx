@@ -2,19 +2,18 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router';
 
-import { Catalog, Navbar, APIView, Footer } from './components';
+import { Catalog, Navbar, APIView, Footer, NotFound } from './components';
 
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/api-catalog">
       <Navbar />
       <Routes>
-        <Route path="api-catalog">
-          <Route index element={<Catalog />} />
-          <Route path=":apiId" element={<APIView />} />
-        </Route>
+        <Route index element={<Catalog />} />
+        <Route path="/:apiId" element={<APIView />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </BrowserRouter>

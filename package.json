@@ -12,7 +12,8 @@
   ],
   "scripts": {
     "dev": "vite --host",
-    "build": "npx tsc -b && npx vite build",
+    "typecheck": "npx tsc -b",
+    "build": "vite build && cp ./dist/index.html ./dist/404.html",
     "format:check": "npx prettier --check .",
     "format:fix": "npx prettier --write .",
     "lint:check": "npx eslint .",

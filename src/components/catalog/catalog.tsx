@@ -15,11 +15,7 @@ export function Catalog(): ReactElement {
         <div className="buttonsColllection">
           {Object.entries(APIS_MAP).map(
             ([apiSpecFileName, apiSpecContent], index) => (
-              <Link
-                className="button"
-                key={index}
-                to={`/api-catalog/${apiSpecFileName}`}
-              >
+              <Link className="button" key={index} to={`/${apiSpecFileName}`}>
                 {apiSpecContent.info.title}
               </Link>
             )
