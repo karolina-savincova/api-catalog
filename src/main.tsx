@@ -12,7 +12,7 @@ createRoot(document.getElementById('root')!).render(
       <Navbar />
       <Routes>
         <Route index element={<Catalog />} />
-        <Route path=":apiId" element={<APIView />} />
+        <Route path="/:apiId" element={<APIView />} />
       </Routes>
       <Footer />
     </BrowserRouter>
