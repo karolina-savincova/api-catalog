@@ -6,11 +6,11 @@ import './navbar.css';
 export function Navbar(): ReactElement {
   return (
     <header className="navbar">
-      <Link className="title" to={'/api-catalog/'}>
+      <Link className="title" to={'/'}>
         <b>API Catalog</b>
       </Link>
       <div className="buttonsRow">
-        <Link className="button" to={'/api-catalog/'}>
+        <Link className="button" to={'/'}>
           Catalog
         </Link>
       </div>
