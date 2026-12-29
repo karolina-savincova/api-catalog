@@ -4,11 +4,16 @@ import { ApiDescription, ApiServers, ApiEndpoint, ApiTags } from './components';
 import { APIS_MAP } from '../../utils';
 
 import './api-view.css';
+import { NotFound } from '../not-found';
 
 export function APIView(): ReactElement {
   const { apiId } = useParams();
 
   const apiData = apiId ? APIS_MAP[apiId] : undefined;
+
+  if (!apiData) {
+    return <NotFound />;
+  }
 
   return (
     <div className="section">
