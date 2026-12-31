@@ -4,4 +4,5 @@ export * from './servers';
 export * from './path';
 export * from './method';
 export * from './external-docs';
-export * from './tags.ts';
+export * from './tags';
+export * from './parameters';

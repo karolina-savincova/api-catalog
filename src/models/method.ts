@@ -1,5 +1,6 @@
 import type { ServersSchema } from './servers';
 import type { ExternalDocsShema } from './external-docs';
+import type { ParametersSchema } from './parameters';
 
 export type MethodDetailSchema = {
   tags?: string[];
@@ -7,7 +8,7 @@ export type MethodDetailSchema = {
   description?: string;
   externalDocs?: ExternalDocsShema;
   operationId?: string;
-  parameters?: object[];
+  parameters?: ParametersSchema[];
   requestBody?: object;
   responses?: object;
   callbacks?: Record<string, object>;

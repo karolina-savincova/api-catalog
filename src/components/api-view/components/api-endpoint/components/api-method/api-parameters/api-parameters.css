@@ -1,0 +1,19 @@
+.cards {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-items: stretch;
+  max-width: 100%;
+  gap: var(--gap-md);
+
+  .card {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-items: stretch;
+    max-width: 100%;
+    gap: 5px;
+  }
+}
