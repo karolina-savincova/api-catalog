@@ -1,5 +1,6 @@
 import type { MethodDetailSchema } from '../../../../../../models';
 import { ApiServers } from '../../../api-servers';
+import { ApiParameters } from './api-parameters';
 
 import './api-method.css';
 
@@ -75,6 +76,12 @@ export function ApiMethod({
                   <div className="methodServers">
                     <ApiServers servers={methodDetails.servers} />
                   </div>
+                </>
+              )}
+              {methodDetails.parameters && (
+                <>
+                  <hr className="solid" />
+                  <ApiParameters parameters={methodDetails.parameters} />
                 </>
               )}
             </div>
