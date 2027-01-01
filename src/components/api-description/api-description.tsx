@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
-import type { OpenAPISchema } from '../../../../models';
+
+import type { OpenAPISchema } from '../../models';
 
 import './api-description.css';
 

@@ -1,4 +1,4 @@
-import type { ParametersSchema } from './../../../../../../../models';
+import type { ParametersSchema } from './../../models';
 
 import './api-parameters.css';
 
@@ -12,8 +12,8 @@ export function ApiParameters({
       {parameters && (
         <div className="cards">
           <h2>Request Parameters</h2>
-          {parameters.map((parameter, index) => (
-            <div key={index} className="card">
+          {parameters.map((parameter) => (
+            <div key={parameter.name} className="card">
               <h3>{parameter.name}</h3>
               {parameter.description && (
                 <p>
@@ -25,7 +25,7 @@ export function ApiParameters({
               </p>
               {parameter.required && (
                 <p>
-                  <b>required: </b> {parameter.required ? 'true' : 'false'}
+                  <b>required: </b>`${parameter.required}`
                 </p>
               )}
               {parameter.deprecated && (

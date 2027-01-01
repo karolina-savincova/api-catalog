@@ -16,3 +16,14 @@ export type MethodDetailSchema = {
   security?: object[];
   servers?: ServersSchema[];
 };
+
+export type MethodTypes =
+  | 'get'
+  | 'put'
+  | 'post'
+  | 'delete'
+  | 'options'
+  | 'head'
+  | 'patch'
+  | 'trace'
+  | 'query';
