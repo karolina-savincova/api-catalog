@@ -1,10 +1,16 @@
 import { useParams } from 'react-router';
 import type { ReactElement } from 'react';
-import { ApiDescription, ApiServers, ApiEndpoint, ApiTags } from './components';
+
+import {
+  ApiDescription,
+  ApiServers,
+  ApiEndpoint,
+  ApiTags,
+} from '../../components';
+import { NotFound } from '../not-found';
 import { APIS_MAP } from '../../utils';
 
 import './api-view.css';
-import { NotFound } from '../not-found';
 
 export function APIView(): ReactElement {
   const { apiId } = useParams();

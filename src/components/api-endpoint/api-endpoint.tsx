@@ -1,5 +1,6 @@
-import type { PathDetailSchema } from '../../../../models';
-import { ApiMethod } from './components';
+import type { PathDetailSchema } from '../../models';
+
+import { ApiMethod } from '../api-method';
 import { ApiServers } from '../api-servers';
 
 import './api-endpoint.css';

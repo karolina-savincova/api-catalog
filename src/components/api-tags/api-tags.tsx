@@ -1,5 +1,6 @@
 import React, { type ReactElement } from 'react';
-import type { TagSchema } from '../../../../models';
+
+import type { TagSchema } from '../../models';
 
 export function ApiTags({ tags }: { tags: TagSchema[] }): ReactElement {
   const [selected, setSelected] = React.useState('default');
@@ -10,8 +11,8 @@ export function ApiTags({ tags }: { tags: TagSchema[] }): ReactElement {
     setSelected(event.target.value);
   };
 
-  const tagList = tags?.map((tag, index) => (
-    <option key={index} value={tag.name}>
+  const tagList = tags?.map((tag) => (
+    <option key={tag.name} value={tag.name}>
       {tag.name}
     </option>
   ));

@@ -1,6 +1,6 @@
-import type { MethodDetailSchema } from '../../../../../../models';
-import { ApiServers } from '../../../api-servers';
-import { ApiParameters } from './api-parameters';
+import { ApiServers } from '../api-servers';
+import { ApiParameters } from '../api-parameters';
+import type { MethodDetailSchema, MethodTypes } from '../../models';
 
 import './api-method.css';
 
@@ -9,16 +9,7 @@ export function ApiMethod({
   methodDetails,
   endpoint,
 }: {
-  methodType:
-    | 'get'
-    | 'put'
-    | 'post'
-    | 'delete'
-    | 'options'
-    | 'head'
-    | 'patch'
-    | 'trace'
-    | 'query';
+  methodType: MethodTypes;
   methodDetails: MethodDetailSchema;
   endpoint: string;
 }) {

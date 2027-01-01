@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
-import type { ServersSchema } from '../../../../models';
+
+import type { ServersSchema } from '../../models';
 
 import React from 'react';
 

@@ -2,7 +2,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router';
 
-import { Catalog, Navbar, APIView, Footer, NotFound } from './components';
+import { Navbar, Footer } from './components';
+import { Catalog, APIView, NotFound } from './pages';
 
 import './index.css';
 
